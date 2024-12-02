@@ -11,11 +11,14 @@ if tech_numbers_file is not None:
   df = df.iloc[:, [0, 1, 2, 3, 4]]
   df.columns = ['Date', 'TotalErrors', 'FailedCommands', 'FailedPercent', 'TotalCommands']
   df['Date'] = pd.to_datetime(df['Date'])
-  df['Date'] = pd.date_range(end=df.iloc[-1]['Date'], periods=len(df), freq="W-WED", inclusive='both')
+  # Drop rows where Date is NaT
+  df = df.dropna(subset=['Date'])
+  print(df)
+  df['Date'] = pd.date_range(end=df.iloc[-1]['Date'], periods=len(df), freq="MS", inclusive='both')
   df = df.set_index('Date').sort_index()
 
   df['FailedPercent'] = (df['FailedCommands'] * 100) / df['TotalCommands']
-  df['MovingAverage'] = df['FailedPercent'].rolling(4*3, center=False).mean()
+  df['MovingAverage'] = df['FailedPercent'].rolling(3, center=False).mean()
   df = df[-28:]
   bg_color = '#333333'
   text_color = '#e2e2e2'
