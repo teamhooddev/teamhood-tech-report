@@ -1,4 +1,4 @@
-altair
+altair==4
 numpy
 pandas
 pydeck
